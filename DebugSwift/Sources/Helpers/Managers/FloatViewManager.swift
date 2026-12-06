@@ -78,13 +78,33 @@ final class FloatViewManager: NSObject {
 }
 
 extension FloatViewManager {
-    private func setup() {
-        ballRedCancelView.frame = .init(
-            x: DSFloatChat.screenWidth,
-            y: DSFloatChat.screenHeight,
+    /// Bounds of the window the cancel zone lives in. `UIScreen.main` is not the screen the app is
+    /// on when a device has several (iPhone Duo), and a window can be resized after launch.
+    private var cancelZoneContainerBounds: CGRect {
+        WindowManager.window.bounds
+    }
+
+    private var cancelZoneHiddenFrame: CGRect {
+        .init(
+            x: cancelZoneContainerBounds.maxX,
+            y: cancelZoneContainerBounds.maxY,
             width: DSFloatChat.bottomViewFloatWidth,
             height: DSFloatChat.bottomViewFloatHeight
         )
+    }
+
+    private var cancelZoneShownFrame: CGRect {
+        .init(
+            x: cancelZoneContainerBounds.maxX - DSFloatChat.bottomViewFloatWidth,
+            y: cancelZoneContainerBounds.maxY - DSFloatChat.bottomViewFloatHeight,
+            width: DSFloatChat.bottomViewFloatWidth,
+            height: DSFloatChat.bottomViewFloatHeight
+        )
+    }
+
+    private func setup() {
+        ballRedCancelView.frame = cancelZoneHiddenFrame
+        ballRedCancelView.isHidden = true
         ballRedCancelView.type = BottomFloatViewType.red
         WindowManager.window.addSubview(ballRedCancelView)
 
@@ -120,15 +140,12 @@ extension FloatViewManager: UINavigationControllerDelegate {
 
 extension FloatViewManager: FloatViewDelegate {
     func floatViewBeginMove(floatView _: FloatBallView, point _: CGPoint) {
+        ballRedCancelView.frame = cancelZoneHiddenFrame
+        ballRedCancelView.isHidden = false
         UIView.animate(
             withDuration: 0.2,
             animations: {
-                self.ballRedCancelView.frame = CGRect(
-                    x: DSFloatChat.screenWidth - DSFloatChat.bottomViewFloatWidth,
-                    y: DSFloatChat.screenHeight - DSFloatChat.bottomViewFloatHeight,
-                    width: DSFloatChat.bottomViewFloatWidth,
-                    height: DSFloatChat.bottomViewFloatHeight
-                )
+                self.ballRedCancelView.frame = self.cancelZoneShownFrame
             }
         ) { _ in }
     }
@@ -172,13 +189,12 @@ extension FloatViewManager: FloatViewDelegate {
         UIView.animate(
             withDuration: DSFloatChat.animationCancelMoveDuration,
             animations: {
-                self.ballRedCancelView.frame = .init(
-                    x: DSFloatChat.screenWidth,
-                    y: DSFloatChat.screenHeight,
-                    width: DSFloatChat.bottomViewFloatWidth,
-                    height: DSFloatChat.bottomViewFloatHeight
-                )
+                self.ballRedCancelView.frame = self.cancelZoneHiddenFrame
             }
-        ) { _ in }
+        ) { finished in
+            if finished {
+                self.ballRedCancelView.isHidden = true
+            }
+        }
     }
 }
