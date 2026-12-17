@@ -15,7 +15,7 @@ final class DocRecorderPanelController: BaseController {
         let tableView = UITableView(frame: .zero, style: .plain)
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
-        tableView.separatorColor = .darkGray
+        tableView.separatorColor = DebugSwiftTheme.Colors.separator
         return tableView
     }()
 

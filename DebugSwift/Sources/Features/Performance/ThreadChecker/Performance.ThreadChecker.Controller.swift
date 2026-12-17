@@ -94,7 +94,7 @@ final class PerformanceThreadCheckerViewController: BaseTableController {
         tableView.register(ThreadViolationCell.self, forCellReuseIdentifier: "ThreadViolationCell")
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 80
-        tableView.separatorColor = .darkGray
+        tableView.separatorColor = DebugSwiftTheme.Colors.separator
     }
     
     private func setupHeaderView() {

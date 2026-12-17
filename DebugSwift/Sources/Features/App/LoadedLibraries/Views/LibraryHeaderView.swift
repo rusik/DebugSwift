@@ -15,7 +15,7 @@ final class LibraryHeaderView: UIView {
     
     private let containerView: UIView = {
         let view = UIView()
-        view.backgroundColor = UIColor.darkGray.withAlphaComponent(0.3)
+        view.backgroundColor = DebugSwiftTheme.Colors.surface
         view.layer.cornerRadius = 8
         view.translatesAutoresizingMaskIntoConstraints = false
         return view

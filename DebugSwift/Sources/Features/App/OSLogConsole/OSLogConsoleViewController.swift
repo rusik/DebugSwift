@@ -16,7 +16,7 @@ final class OSLogConsoleViewController: BaseController {
         let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
-        tableView.separatorColor = .darkGray
+        tableView.separatorColor = DebugSwiftTheme.Colors.separator
         tableView.estimatedRowHeight = 100
         tableView.rowHeight = UITableView.automaticDimension
         return tableView

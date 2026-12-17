@@ -43,7 +43,7 @@ class PushNotificationHistoryController: BaseController {
         let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
-        tableView.separatorColor = .darkGray
+        tableView.separatorColor = DebugSwiftTheme.Colors.separator
         return tableView
     }()
     

@@ -170,7 +170,7 @@ final class ThreadViolationDetailViewController: BaseController {
         
         let stackTraceTextView = UITextView()
         stackTraceTextView.translatesAutoresizingMaskIntoConstraints = false
-        stackTraceTextView.backgroundColor = UIColor.darkGray.withAlphaComponent(0.3)
+        stackTraceTextView.backgroundColor = DebugSwiftTheme.Colors.surface
         stackTraceTextView.textColor = .lightGray
         stackTraceTextView.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
         stackTraceTextView.text = violation.stackTrace.joined(separator: "\n")

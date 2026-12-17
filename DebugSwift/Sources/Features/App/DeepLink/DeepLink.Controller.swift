@@ -104,7 +104,7 @@ final class DeepLinkViewController: BaseController {
         let tableView = UITableView(frame: .zero, style: .plain)
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
-        tableView.separatorColor = .darkGray
+        tableView.separatorColor = DebugSwiftTheme.Colors.separator
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(DeepLinkHistoryCell.self, forCellReuseIdentifier: "DeepLinkHistoryCell")
