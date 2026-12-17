@@ -101,6 +101,10 @@ final class FloatViewManager: NSObject {
 extension FloatViewManager {
     private func setup() {
         ballRedCancelView.frame = FloatBallPositionHelper.hiddenBottomFrame(in: WindowManager.window)
+        /// The parked frame is computed for the window's size at launch. When the window grows
+        /// later — the inner screen of iPhone Duo — it lands inside the window as a red
+        /// quarter-circle, so the zone stays hidden until the ball is dragged.
+        ballRedCancelView.isHidden = true
         ballRedCancelView.type = BottomFloatViewType.red
         WindowManager.window.addSubview(ballRedCancelView)
 
@@ -136,6 +140,8 @@ extension FloatViewManager: UINavigationControllerDelegate {
 
 extension FloatViewManager: FloatViewDelegate {
     func floatViewBeginMove(floatView _: FloatBallView, point _: CGPoint) {
+        ballRedCancelView.frame = FloatBallPositionHelper.hiddenBottomFrame(in: WindowManager.window)
+        ballRedCancelView.isHidden = false
         UIView.animate(
             withDuration: 0.2,
             animations: {
@@ -190,7 +196,10 @@ extension FloatViewManager: FloatViewDelegate {
                     in: WindowManager.window
                 )
             }
-        ) { _ in
+        ) { finished in
+            if finished {
+                self.ballRedCancelView.isHidden = true
+            }
         }
     }
 }
