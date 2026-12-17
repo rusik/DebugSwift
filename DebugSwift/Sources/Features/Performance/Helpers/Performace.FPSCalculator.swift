@@ -30,6 +30,7 @@ public class FPSCounter: NSObject {
         super.init()
 
         displayLinkProxy.parentCounter = self
+        requestMaximumFrameRate()
     }
 
     deinit {
@@ -41,10 +42,19 @@ public class FPSCounter: NSObject {
 
     var fps: CGFloat = .zero
 
+    /// The highest refresh rate the screen supports, e.g. 120 on ProMotion displays.
+    static var maximumFramesPerSecond: Int {
+        UIScreen.main.maximumFramesPerSecond
+    }
+
     // MARK: - Tracking
 
     private var runloop: RunLoop?
     private var mode: RunLoop.Mode?
+
+    var isTracking: Bool {
+        runloop != nil
+    }
 
     @objc public func startTracking(inRunLoop runloop: RunLoop = .main, mode: RunLoop.Mode = .common) {
         stopTracking()
@@ -60,32 +70,47 @@ public class FPSCounter: NSObject {
         displayLink.remove(from: runloop, forMode: mode)
         self.runloop = nil
         self.mode = nil
+        lastTimestamp = nil
+        numberOfFrames = 0
+        fps = .zero
+    }
+
+    /// Without a preferred range the system picks the display link's rate itself and can keep it
+    /// below the screen's maximum on a ProMotion display, so the counter would show 60 FPS
+    /// in an app that renders at 120.
+    private func requestMaximumFrameRate() {
+        let maximum = Self.maximumFramesPerSecond
+        if #available(iOS 15.0, *) {
+            let rate = Float(maximum)
+            displayLink.preferredFrameRateRange = CAFrameRateRange(
+                minimum: rate,
+                maximum: rate,
+                preferred: rate
+            )
+        } else {
+            displayLink.preferredFramesPerSecond = maximum
+        }
     }
 
     // MARK: - Handling Frame Updates
 
-    private var lastNotificationTime: CFAbsoluteTime = 0.0
+    private var lastTimestamp: CFTimeInterval?
     private var numberOfFrames = 0
 
-    private func updateFromDisplayLink(_: CADisplayLink) {
-        if lastNotificationTime == 0.0 {
-            lastNotificationTime = CFAbsoluteTimeGetCurrent()
+    private func updateFromDisplayLink(_ displayLink: CADisplayLink) {
+        guard let lastTimestamp else {
+            lastTimestamp = displayLink.timestamp
             return
         }
 
         numberOfFrames += 1
 
-        let currentTime = CFAbsoluteTimeGetCurrent()
-        let elapsedTime = currentTime - lastNotificationTime
+        let elapsedTime = displayLink.timestamp - lastTimestamp
 
         if elapsedTime >= notificationDelay {
-            notifyUpdateForElapsedTime(elapsedTime)
-            lastNotificationTime = 0.0
+            fps = CGFloat(round(Double(numberOfFrames) / elapsedTime))
+            self.lastTimestamp = displayLink.timestamp
             numberOfFrames = 0
         }
-    }
-
-    private func notifyUpdateForElapsedTime(_ elapsedTime: CFAbsoluteTime) {
-        fps = CGFloat(round(Double(numberOfFrames) / elapsedTime))
     }
 }

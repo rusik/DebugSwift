@@ -50,6 +50,16 @@ final class PerformanceViewController: BaseTableController, PerformanceToolkitDe
         setupTableView()
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        performanceToolkit.isScreenVisible = true
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        performanceToolkit.isScreenVisible = false
+    }
+
     // MARK: - Setup Methods
 
     private func setup() {
@@ -206,6 +216,7 @@ final class PerformanceViewController: BaseTableController, PerformanceToolkitDe
             configureChartCell(
                 chartCell,
                 value: performanceToolkit.minFPS,
+                maxValue: CGFloat(FPSCounter.maximumFramesPerSecond),
                 measurements: performanceToolkit.fpsMeasurements,
                 markedValueFormat: "%.0lf"
             )
@@ -239,10 +250,11 @@ final class PerformanceViewController: BaseTableController, PerformanceToolkitDe
     private func configureChartCell(
         _ chartCell: MenuChartTableViewCell,
         value: CGFloat,
+        maxValue: CGFloat? = nil,
         measurements: [CGFloat],
         markedValueFormat: String
     ) {
-        chartCell.chartView.maxValue = value
+        chartCell.chartView.maxValue = maxValue ?? value
         chartCell.chartView.markedValue = value
         chartCell.chartView.markedValueFormat = markedValueFormat
         chartCell.chartView.measurements = measurements
