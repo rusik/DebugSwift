@@ -27,7 +27,6 @@ final class MenuSegmentedControlTableViewCell: UITableViewCell {
         segmentedControl.addTarget(
             self, action: #selector(segmentedControlValueChanged(_:)), for: .valueChanged
         )
-        segmentedControl.overrideUserInterfaceStyle = .dark
         return segmentedControl
     }()
 

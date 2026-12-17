@@ -57,7 +57,7 @@ class TabBarController: UITabBarController {
             return navigationController
         }
 
-        overrideUserInterfaceStyle = .dark
+        overrideUserInterfaceStyle = DebugSwiftTheme.interfaceStyle
         DebugSwiftTheme.apply(to: tabBar)
     }
 

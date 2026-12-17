@@ -28,7 +28,7 @@ final class ResourcesGenericController: BaseTableController {
     private let emptyStateLabel: UILabel = {
         let label = UILabel()
         label.font = .preferredFont(forTextStyle: .headline)
-        label.textColor = UIColor.white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.textAlignment = .center
         label.numberOfLines = .zero
         return label
@@ -74,7 +74,7 @@ final class ResourcesGenericController: BaseTableController {
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 80
         tableView.tableFooterView = UIView()
-        tableView.backgroundColor = UIColor.black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         if viewModel.isCustomActionEnable {
             tableView.separatorStyle = .none
         }

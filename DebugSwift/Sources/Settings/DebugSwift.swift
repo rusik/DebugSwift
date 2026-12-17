@@ -125,8 +125,8 @@ public class DebugSwift {
             return nav
         }
         DebugSwiftTheme.apply(to: tabBar.tabBar)
-        tabBar.overrideUserInterfaceStyle = .dark
-        tabBar.view.backgroundColor = .black
+        tabBar.overrideUserInterfaceStyle = DebugSwiftTheme.interfaceStyle
+        tabBar.view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         return tabBar
     }

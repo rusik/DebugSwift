@@ -7,8 +7,15 @@ import UIKit
 
 @MainActor
 enum DebugSwiftTheme {
+    /// The style every debugger screen is drawn in, from `DebugSwift.App.shared.interfaceStyle`.
+    static var interfaceStyle: UIUserInterfaceStyle {
+        DebugSwift.App.shared.interfaceStyle
+    }
+
     enum Colors {
-        static let canvas = UIColor.black
+        static let canvas = UIColor { traits in
+            traits.userInterfaceStyle == .dark ? .black : .systemGroupedBackground
+        }
         static let primaryText = UIColor.label
         static let secondaryText = UIColor.secondaryLabel
         static let tertiaryText = UIColor.tertiaryLabel
@@ -25,15 +32,22 @@ enum DebugSwiftTheme {
         static let interactiveSurface = UIColor.systemBlue.withAlphaComponent(0.14)
 
         static let surface = UIColor { traits in
-            UIColor(white: traits.accessibilityContrast == .high ? 0.13 : 0.08, alpha: 1)
+            guard traits.userInterfaceStyle == .dark else {
+                return .secondarySystemGroupedBackground
+            }
+            return UIColor(white: traits.accessibilityContrast == .high ? 0.13 : 0.08, alpha: 1)
         }
 
         static let elevatedSurface = UIColor { traits in
-            UIColor(white: traits.accessibilityContrast == .high ? 0.18 : 0.12, alpha: 1)
+            guard traits.userInterfaceStyle == .dark else {
+                return .tertiarySystemGroupedBackground
+            }
+            return UIColor(white: traits.accessibilityContrast == .high ? 0.18 : 0.12, alpha: 1)
         }
 
         static let separator = UIColor { traits in
-            UIColor.white.withAlphaComponent(traits.accessibilityContrast == .high ? 0.36 : 0.14)
+            let base: UIColor = traits.userInterfaceStyle == .dark ? .white : .black
+            return base.withAlphaComponent(traits.accessibilityContrast == .high ? 0.36 : 0.14)
         }
     }
 

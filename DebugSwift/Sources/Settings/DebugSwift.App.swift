@@ -19,6 +19,10 @@ extension DebugSwift {
         /// Suites the Resources tab lists next to `UserDefaults.standard`, e.g. an app group.
         public var userDefaultsSuiteNames: [String] = []
 
+        /// The style the debugger is drawn in. `.unspecified` follows the app's own style.
+        /// Set it before `setup()`: screens read it when they are created.
+        public var interfaceStyle: UIUserInterfaceStyle = .dark
+
         @MainActor private var _defaultControllers: [UIViewController & MainFeatureType]?
         
         @MainActor var defaultControllers: [UIViewController & MainFeatureType] {

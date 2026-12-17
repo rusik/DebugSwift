@@ -127,8 +127,7 @@ final class DebugSwiftFeatureCardCell: UITableViewCell {
         textStackView.spacing = DebugSwiftTheme.Spacing.xSmall
 
         valueSwitch.translatesAutoresizingMaskIntoConstraints = false
-        valueSwitch.overrideUserInterfaceStyle = .dark
-        valueSwitch.thumbTintColor = DebugSwiftTheme.Colors.primaryText
+        valueSwitch.thumbTintColor = .white
         valueSwitch.isHidden = true
         valueSwitch.addTarget(self, action: #selector(switchValueChanged(_:)), for: .valueChanged)
 

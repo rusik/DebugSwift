@@ -39,6 +39,6 @@ class BaseTableController: UITableViewController {
     }
 
     func configureAppearance() {
-        overrideUserInterfaceStyle = .dark
+        overrideUserInterfaceStyle = DebugSwiftTheme.interfaceStyle
     }
 }

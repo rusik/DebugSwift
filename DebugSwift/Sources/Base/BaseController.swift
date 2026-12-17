@@ -11,12 +11,12 @@ import UIKit
 class BaseController: UIViewController {
     init() {
         super.init(nibName: nil, bundle: nil)
-        overrideUserInterfaceStyle = .dark
+        overrideUserInterfaceStyle = DebugSwiftTheme.interfaceStyle
     }
 
     init(withNib _: Bool) {
         super.init(nibName: nil, bundle: nil)
-        overrideUserInterfaceStyle = .dark
+        overrideUserInterfaceStyle = DebugSwiftTheme.interfaceStyle
     }
 
     @available(*, unavailable)

@@ -26,7 +26,7 @@ final class ResourcesGenericEditViewController: BaseController {
     private lazy var scrollView: UIScrollView = {
         let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.backgroundColor = .black
+        scrollView.backgroundColor = DebugSwiftTheme.Colors.canvas
         scrollView.keyboardDismissMode = .interactive
         return scrollView
     }()
@@ -34,7 +34,7 @@ final class ResourcesGenericEditViewController: BaseController {
     private lazy var contentView: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         return view
     }()
     
@@ -121,7 +121,7 @@ final class ResourcesGenericEditViewController: BaseController {
     }
     
     private func setupUI() {
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         view.addSubview(scrollView)
         scrollView.addSubview(contentView)

@@ -28,8 +28,7 @@ final class MenuSwitchTableViewCell: UITableViewCell {
         let switchControl = UISwitch()
         switchControl.translatesAutoresizingMaskIntoConstraints = false
         switchControl.addTarget(self, action: #selector(switchValueChanged(_:)), for: .valueChanged)
-        switchControl.overrideUserInterfaceStyle = .dark
-        switchControl.thumbTintColor = DebugSwiftTheme.Colors.primaryText
+        switchControl.thumbTintColor = .white
 
         return switchControl
     }()
