@@ -29,6 +29,21 @@ extension Data {
         return String(data: self, encoding: .utf8) ?? String(decoding: self, as: UTF8.self)
     }
 
+    /// Stored values for display: JSON — including a bare string or number — is indented and its
+    /// escaped slashes restored, anything else is read as UTF-8 text.
+    func prettyPrinted() -> String {
+        guard let object = try? JSONSerialization.jsonObject(with: self, options: [.fragmentsAllowed]),
+              let data = try? JSONSerialization.data(
+                  withJSONObject: object,
+                  options: [.prettyPrinted, .fragmentsAllowed, .withoutEscapingSlashes]
+              ),
+              let string = String(data: data, encoding: .utf8)
+        else {
+            return String(decoding: self, as: UTF8.self)
+        }
+        return string
+    }
+
     // MARK: - JSON Conversion
     
     func toJSONString() -> String? {

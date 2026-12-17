@@ -62,7 +62,8 @@ final class ResourcesUserDefaultsViewModel: NSObject, ResourcesGenericListViewMo
 
     func dataSourceForItem(atIndex index: Int) -> ViewData {
         let key = isSearchActivated ? filteredKeys[index] : keys[index]
-        let value = "\(userDefaults.object(forKey: key) ?? "")"
+        let object = userDefaults.object(forKey: key)
+        let value = (object as? Data)?.prettyPrinted() ?? "\(object ?? "")"
         return .init(title: key, value: value)
     }
 

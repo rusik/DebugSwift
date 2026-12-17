@@ -51,8 +51,8 @@ final class ResourcesKeychainViewModel: NSObject, ResourcesGenericListViewModel 
 
     func dataSourceForItem(atIndex index: Int) -> ViewData {
         let item = isSearchActivated ? filteredItems[index] : keychainItems[index]
-        let value = getKeychainValue(for: item) ?? ""
-        return .init(title: item.key, value: value)
+        let data = try? Keychain(service: item.service).getData(item.key)
+        return .init(title: item.key, value: data?.prettyPrinted() ?? "")
     }
     
     private func getKeychainValue(for item: (service: String, key: String)) -> String? {
