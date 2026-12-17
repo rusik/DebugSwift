@@ -9,9 +9,9 @@
 import UIKit
 
 final class ResourcesViewController: BaseController, MainFeatureType {
-    private enum Item: CaseIterable {
+    private enum Item {
         case fileManager
-        case userDefaults
+        case userDefaults(suiteName: String?)
         case keychain
         case persistentData
         case coreData
@@ -24,8 +24,10 @@ final class ResourcesViewController: BaseController, MainFeatureType {
             switch self {
             case .fileManager:
                 "Files"
-            case .userDefaults:
+            case .userDefaults(nil):
                 "User Defaults"
+            case .userDefaults(let suiteName?):
+                "User Defaults (\(suiteName))"
             case .keychain:
                 "Keychain"
             case .persistentData:
@@ -52,12 +54,13 @@ final class ResourcesViewController: BaseController, MainFeatureType {
                     symbolColor: .systemBlue,
                     accessibilityKey: "files"
                 )
-            case .userDefaults:
+            case .userDefaults(let suiteName):
                 Presentation(
-                    subtitle: "Inspect and edit stored preferences.",
+                    subtitle: suiteName.map { "Inspect and edit preferences in the \($0) suite." }
+                        ?? "Inspect and edit stored preferences.",
                     symbolName: "slider.horizontal.3",
                     symbolColor: .systemOrange,
-                    accessibilityKey: "userDefaults"
+                    accessibilityKey: suiteName.map { "userDefaults.\($0)" } ?? "userDefaults"
                 )
             case .keychain:
                 Presentation(
@@ -129,7 +132,8 @@ final class ResourcesViewController: BaseController, MainFeatureType {
 
     private let items: [Item] = [
         .fileManager,
-        .userDefaults,
+        .userDefaults(suiteName: nil)
+    ] + DebugSwift.App.shared.userDefaultsSuiteNames.map { .userDefaults(suiteName: $0) } + [
         .keychain,
         .persistentData,
         .httpCookies,
@@ -218,11 +222,14 @@ extension ResourcesViewController: UITableViewDataSource, UITableViewDelegate {
         case .fileManager:
             // Handle "File" selection
             controller = ResourcesFilesViewController()
-        case .userDefaults:
+        case .userDefaults(nil):
             let viewModel = ResourcesUserDefaultsViewModel()
             let genericController = ResourcesGenericController(viewModel: viewModel)
             genericController.addDefaultsDiffButton()
             controller = genericController
+        case .userDefaults(let suiteName?):
+            let viewModel = ResourcesUserDefaultsViewModel(suiteName: suiteName)
+            controller = ResourcesGenericController(viewModel: viewModel)
         case .keychain:
             let viewModel = ResourcesKeychainViewModel()
             controller = ResourcesGenericController(viewModel: viewModel)

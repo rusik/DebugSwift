@@ -9,17 +9,27 @@
 import Foundation
 
 final class ResourcesUserDefaultsViewModel: NSObject, ResourcesGenericListViewModel {
+    private let suiteName: String?
+    private let userDefaults: UserDefaults
     private var keys = [String]()
 
     // MARK: - Initialization
 
-    override init() {
+    init(suiteName: String? = nil) {
+        self.suiteName = suiteName
+        self.userDefaults = suiteName.flatMap(UserDefaults.init(suiteName:)) ?? .standard
         super.init()
         setupKeys()
     }
 
     private func setupKeys() {
-        keys = UserDefaults.standard.dictionaryRepresentation().keys.sorted()
+        keys = userDefaults.dictionaryRepresentation().keys.sorted()
+        /// A suite's dictionary also holds the app's own domain and the global one,
+        /// so only the keys the standard defaults don't have belong to the suite.
+        if suiteName != nil {
+            let standardKeys = Set(UserDefaults.standard.dictionaryRepresentation().keys)
+            keys.removeAll(where: standardKeys.contains)
+        }
         if let latitudeIndex = keys.firstIndex(
             of: LocationToolkit.Constants.simulatedLatitude
         ) {
@@ -43,7 +53,7 @@ final class ResourcesUserDefaultsViewModel: NSObject, ResourcesGenericListViewMo
     var isAddEnable: Bool { true }
 
     func viewTitle() -> String {
-        "User defaults"
+        suiteName.map { "User defaults (\($0))" } ?? "User defaults"
     }
 
     func numberOfItems() -> Int {
@@ -52,23 +62,23 @@ final class ResourcesUserDefaultsViewModel: NSObject, ResourcesGenericListViewMo
 
     func dataSourceForItem(atIndex index: Int) -> ViewData {
         let key = isSearchActivated ? filteredKeys[index] : keys[index]
-        let value = "\(UserDefaults.standard.object(forKey: key) ?? "")"
+        let value = "\(userDefaults.object(forKey: key) ?? "")"
         return .init(title: key, value: value)
     }
 
     func handleClearAction() {
         for key in keys {
-            UserDefaults.standard.removeObject(forKey: key)
+            userDefaults.removeObject(forKey: key)
         }
-        UserDefaults.standard.synchronize()
+        userDefaults.synchronize()
         keys.removeAll()
         filteredKeys.removeAll()
     }
 
     func handleDeleteItemAction(atIndex index: Int) {
         let key = isSearchActivated ? filteredKeys.remove(at: index) : keys.remove(at: index)
-        UserDefaults.standard.removeObject(forKey: key)
-        UserDefaults.standard.synchronize()
+        userDefaults.removeObject(forKey: key)
+        userDefaults.synchronize()
 
         if isSearchActivated {
             keys.removeAll(where: { $0 == key })
@@ -87,7 +97,7 @@ final class ResourcesUserDefaultsViewModel: NSObject, ResourcesGenericListViewMo
 
     func getEditItemData(atIndex index: Int) -> ResourcesGenericController.EditItemData {
         let key = isSearchActivated ? filteredKeys[index] : keys[index]
-        let value = UserDefaults.standard.object(forKey: key)
+        let value = userDefaults.object(forKey: key)
         let stringValue = String(describing: value ?? "")
         
         return .init(
@@ -114,30 +124,30 @@ final class ResourcesUserDefaultsViewModel: NSObject, ResourcesGenericListViewMo
     private func saveValue(_ value: String, forKey key: String) {
         // Try to parse the value to appropriate type
         if let intValue = Int(value) {
-            UserDefaults.standard.set(intValue, forKey: key)
+            userDefaults.set(intValue, forKey: key)
         } else if let doubleValue = Double(value) {
-            UserDefaults.standard.set(doubleValue, forKey: key)
+            userDefaults.set(doubleValue, forKey: key)
         } else if let boolValue = Bool(value) {
-            UserDefaults.standard.set(boolValue, forKey: key)
+            userDefaults.set(boolValue, forKey: key)
         } else if let data = value.data(using: .utf8),
                   let jsonObject = try? JSONSerialization.jsonObject(with: data) {
-            UserDefaults.standard.set(jsonObject, forKey: key)
+            userDefaults.set(jsonObject, forKey: key)
         } else {
-            UserDefaults.standard.set(value, forKey: key)
+            userDefaults.set(value, forKey: key)
         }
         
-        UserDefaults.standard.synchronize()
+        userDefaults.synchronize()
     }
 
     func emptyListDescriptionString() -> String {
-        "No data found in the " + "User Defaults"
+        "No data found in the " + (suiteName.map { "User Defaults (\($0))" } ?? "User Defaults")
     }
 
     func exportData() -> Data {
         var exportDict = [String: Any]()
         
         for key in keys {
-            if let value = UserDefaults.standard.object(forKey: key) {
+            if let value = userDefaults.object(forKey: key) {
                 exportDict[key] = convertToJSONCompatible(value)
             }
         }

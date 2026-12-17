@@ -16,6 +16,9 @@ extension DebugSwift {
         public var customAction: (() -> [CustomAction])?
         public var customControllers: (() -> [UIViewController])?
 
+        /// Suites the Resources tab lists next to `UserDefaults.standard`, e.g. an app group.
+        public var userDefaultsSuiteNames: [String] = []
+
         @MainActor private var _defaultControllers: [UIViewController & MainFeatureType]?
         
         @MainActor var defaultControllers: [UIViewController & MainFeatureType] {
