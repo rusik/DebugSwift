@@ -53,6 +53,28 @@ final class PerformanceToolkit {
             } else {
                 DiskIOMonitor.shared.stop()
             }
+            updateFPSTracking()
+        }
+    }
+
+    /// Whether the performance screen is on screen; FPS is tracked while it or the widget is shown.
+    var isScreenVisible = false {
+        didSet {
+            updateFPSTracking()
+        }
+    }
+
+    /// The counter asks the display for its maximum refresh rate, which keeps a ProMotion screen
+    /// at 120 Hz. It runs only while someone looks at the numbers, so the rest of the time the app
+    /// keeps the refresh rate it chooses itself.
+    private func updateFPSTracking() {
+        let shouldTrack = isWidgetShown || isScreenVisible
+        guard shouldTrack != fpsCounter.isTracking else { return }
+
+        if shouldTrack {
+            fpsCounter.startTracking()
+        } else {
+            fpsCounter.stopTracking()
         }
     }
 
@@ -69,11 +91,11 @@ final class PerformanceToolkit {
         widget.delegate = widgetDelegate
 
         setupPerformanceMeasurement()
-        fpsCounter.startTracking()
         if isWidgetShown {
             widget.toggle(with: true)
             DiskIOMonitor.shared.start()
         }
+        updateFPSTracking()
     }
 
     deinit {

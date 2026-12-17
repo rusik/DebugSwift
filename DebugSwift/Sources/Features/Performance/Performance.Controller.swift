@@ -109,6 +109,16 @@ final class PerformanceViewController: BaseTableController, PerformanceToolkitDe
         if isHangDetectionEnabled { HangDetectorRunner.shared.start() }
     }
 
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        performanceToolkit.isScreenVisible = true
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        performanceToolkit.isScreenVisible = false
+    }
+
     // MARK: - Setup Methods
 
     private func setup() {
@@ -802,7 +812,9 @@ final class PerformanceViewController: BaseTableController, PerformanceToolkitDe
         cell.configure(
             title: "FPS (Live)",
             value: String(format: "%.0f fps", current),
-            color: current >= 55 ? .systemGreen : current >= 40 ? .systemYellow : .systemRed,
+            color: current >= UIScreen.maximumFPS * 0.9 ? .systemGreen
+                : current >= UIScreen.maximumFPS * 0.66 ? .systemYellow
+                : .systemRed,
             measurements: measurements,
             peakText: peakText
         )

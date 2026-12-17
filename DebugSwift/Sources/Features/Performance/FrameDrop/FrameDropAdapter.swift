@@ -7,6 +7,7 @@
 
 import Foundation
 import QuartzCore
+import UIKit
 
 // MARK: - Frame Drop Timeline — CADisplayLink adapter
 
@@ -42,9 +43,14 @@ final class FrameDropAdapter: @unchecked Sendable {
     }
 
     /// Start recording frame drops.
+    @MainActor
     func start() {
         guard displayLink == nil else { return }
         let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
+        link.requestMaximumFrameRate()
+        /// The default threshold of 58 is two frames short of 60 Hz; on a 120 Hz screen
+        /// it would only record frames that lost half the rate.
+        timeline.dropThreshold = UIScreen.maximumFPS - 2
         link.add(to: .main, forMode: .common)
         displayLink = link
     }

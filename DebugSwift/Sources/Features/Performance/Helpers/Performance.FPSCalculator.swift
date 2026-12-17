@@ -46,9 +46,15 @@ public class FPSCounter: NSObject {
     private var runloop: RunLoop?
     private var mode: RunLoop.Mode?
 
+    var isTracking: Bool {
+        runloop != nil
+    }
+
+    @MainActor
     @objc public func startTracking(inRunLoop runloop: RunLoop = .main, mode: RunLoop.Mode = .common) {
         stopTracking()
 
+        displayLink.requestMaximumFrameRate()
         self.runloop = runloop
         self.mode = mode
         displayLink.add(to: runloop, forMode: mode)
@@ -60,32 +66,57 @@ public class FPSCounter: NSObject {
         displayLink.remove(from: runloop, forMode: mode)
         self.runloop = nil
         self.mode = nil
+        lastTimestamp = nil
+        numberOfFrames = 0
+        fps = .zero
     }
 
     // MARK: - Handling Frame Updates
 
-    private var lastNotificationTime: CFAbsoluteTime = 0.0
+    private var lastTimestamp: CFTimeInterval?
     private var numberOfFrames = 0
 
-    private func updateFromDisplayLink(_: CADisplayLink) {
-        if lastNotificationTime == 0.0 {
-            lastNotificationTime = CFAbsoluteTimeGetCurrent()
+    private func updateFromDisplayLink(_ displayLink: CADisplayLink) {
+        guard let lastTimestamp else {
+            lastTimestamp = displayLink.timestamp
             return
         }
 
         numberOfFrames += 1
 
-        let currentTime = CFAbsoluteTimeGetCurrent()
-        let elapsedTime = currentTime - lastNotificationTime
+        let elapsedTime = displayLink.timestamp - lastTimestamp
 
         if elapsedTime >= notificationDelay {
-            notifyUpdateForElapsedTime(elapsedTime)
-            lastNotificationTime = 0.0
+            fps = CGFloat(round(Double(numberOfFrames) / elapsedTime))
+            self.lastTimestamp = displayLink.timestamp
             numberOfFrames = 0
         }
     }
+}
 
-    private func notifyUpdateForElapsedTime(_ elapsedTime: CFAbsoluteTime) {
-        fps = CGFloat(round(Double(numberOfFrames) / elapsedTime))
+extension UIScreen {
+    /// The highest refresh rate the main screen supports, e.g. 120 on ProMotion displays.
+    @MainActor
+    static var maximumFPS: Double {
+        Double(main.maximumFramesPerSecond)
+    }
+}
+
+extension CADisplayLink {
+    /// Without a preferred range the system picks a display link's rate itself and can keep it
+    /// below the screen's maximum on a ProMotion display, so an FPS counter would show 60 FPS
+    /// in an app that renders at 120.
+    @MainActor
+    func requestMaximumFrameRate() {
+        let maximum = UIScreen.maximumFPS
+        if #available(iOS 15.0, *) {
+            preferredFrameRateRange = CAFrameRateRange(
+                minimum: Float(maximum),
+                maximum: Float(maximum),
+                preferred: Float(maximum)
+            )
+        } else {
+            preferredFramesPerSecond = Int(maximum)
+        }
     }
 }
