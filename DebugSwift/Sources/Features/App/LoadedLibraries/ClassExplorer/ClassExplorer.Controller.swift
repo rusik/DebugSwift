@@ -18,7 +18,7 @@ final class ClassExplorerViewController: BaseController {
     private lazy var tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .grouped)
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorColor = .darkGray
         tableView.delegate = self
         tableView.dataSource = self
@@ -124,7 +124,7 @@ extension ClassExplorerViewController: UITableViewDataSource {
         }
         
         cell.backgroundColor = .clear
-        cell.textLabel?.textColor = .white
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
         cell.textLabel?.font = .systemFont(ofSize: 14)
         cell.textLabel?.numberOfLines = 0
         

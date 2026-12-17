@@ -43,7 +43,7 @@ final class ColorDetailController: BaseController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         view.addSubview(scrollView)
         scrollView.addSubview(stack)
@@ -215,7 +215,7 @@ final class ColorDetailController: BaseController {
             let dist = ColorPaletteAnalyzer.deltaE2000(color.color, similar.color)
             label.text = "\(similar.hex) — \(similar.usageCount)× — ΔE\(String(format: "%.1f", Double(dist)))"
             label.font = .monospacedSystemFont(ofSize: 13, weight: .regular)
-            label.textColor = .white
+            label.textColor = DebugSwiftTheme.Colors.primaryText
 
             row.addArrangedSubview(swatch)
             row.addArrangedSubview(label)
@@ -231,7 +231,7 @@ final class ColorDetailController: BaseController {
         let textView = UITextView()
         textView.text = snippet
         textView.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
-        textView.textColor = .white
+        textView.textColor = DebugSwiftTheme.Colors.primaryText
         textView.backgroundColor = UIColor.white.withAlphaComponent(0.05)
         textView.isEditable = false
         textView.isScrollEnabled = false
@@ -267,7 +267,7 @@ final class ColorDetailController: BaseController {
         let titleLabel = UILabel()
         titleLabel.text = title
         titleLabel.font = .systemFont(ofSize: 16, weight: .semibold)
-        titleLabel.textColor = .white
+        titleLabel.textColor = DebugSwiftTheme.Colors.primaryText
 
         let body = UIStackView()
         body.axis = .vertical
@@ -304,7 +304,7 @@ final class ColorDetailController: BaseController {
         let valueLabel = UILabel()
         valueLabel.text = value
         valueLabel.font = .monospacedSystemFont(ofSize: 13, weight: .regular)
-        valueLabel.textColor = .white
+        valueLabel.textColor = DebugSwiftTheme.Colors.primaryText
         valueLabel.textAlignment = .right
         valueLabel.lineBreakMode = .byTruncatingMiddle
 

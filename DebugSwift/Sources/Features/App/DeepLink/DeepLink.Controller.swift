@@ -46,7 +46,7 @@ final class DeepLinkViewController: BaseController {
         textField.keyboardType = .URL
         textField.returnKeyType = .go
         textField.delegate = self
-        textField.textColor = .white
+        textField.textColor = DebugSwiftTheme.Colors.primaryText
         textField.font = .systemFont(ofSize: 15)
         return textField
     }()
@@ -68,7 +68,7 @@ final class DeepLinkViewController: BaseController {
         label.translatesAutoresizingMaskIntoConstraints = false
         label.text = "Quick Test URLs"
         label.font = .boldSystemFont(ofSize: 16)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         return label
     }()
     
@@ -86,7 +86,7 @@ final class DeepLinkViewController: BaseController {
         label.translatesAutoresizingMaskIntoConstraints = false
         label.text = "Recent History"
         label.font = .boldSystemFont(ofSize: 16)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         return label
     }()
     
@@ -103,7 +103,7 @@ final class DeepLinkViewController: BaseController {
     private lazy var tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .plain)
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorColor = .darkGray
         tableView.delegate = self
         tableView.dataSource = self
@@ -128,7 +128,7 @@ final class DeepLinkViewController: BaseController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Deep Links"
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         setupUI()
         setupQuickTestButtons()
@@ -392,7 +392,7 @@ private final class DeepLinkHistoryCell: UITableViewCell {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = .systemFont(ofSize: 14, weight: .medium)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.numberOfLines = 2
         return label
     }()
@@ -424,7 +424,7 @@ private final class DeepLinkHistoryCell: UITableViewCell {
     }
     
     private func setupUI() {
-        backgroundColor = .black
+        backgroundColor = DebugSwiftTheme.Colors.canvas
         
         contentView.addSubview(statusLabel)
         contentView.addSubview(urlLabel)

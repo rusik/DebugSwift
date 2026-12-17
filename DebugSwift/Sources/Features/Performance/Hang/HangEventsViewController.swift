@@ -24,8 +24,8 @@ final class HangEventsViewController: BaseTableController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupNavigationBar()
-        tableView.backgroundColor = .black
-        view.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "HangEventCell")
     }
 
@@ -82,7 +82,7 @@ final class HangEventsViewController: BaseTableController {
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "HangEventCell", for: indexPath)
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.selectionStyle = .none
 
         let events = runner.events
@@ -174,8 +174,8 @@ final class HangDetailViewController: BaseTableController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Hang · \(String(format: "%.2f", event.duration))s"
-        tableView.backgroundColor = .black
-        view.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         setupNavigationBar()
     }
 
@@ -232,7 +232,7 @@ final class HangDetailViewController: BaseTableController {
         let cell = tableView.dequeueReusableCell(withIdentifier: "FrameCell") ?? UITableViewCell(
             style: .default, reuseIdentifier: "FrameCell"
         )
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.selectionStyle = .none
         if event.backtrace.isEmpty {
             cell.textLabel?.text = "<no backtrace captured>"

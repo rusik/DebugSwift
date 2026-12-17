@@ -62,7 +62,7 @@ final class ResourcesFilesViewController: BaseTableController {
     private let backgroundLabel: UILabel = {
         let label = UILabel()
         label.font = .preferredFont(forTextStyle: .headline)
-        label.textColor = UIColor.white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.textAlignment = .center
         label.numberOfLines = .zero
         return label
@@ -104,7 +104,7 @@ final class ResourcesFilesViewController: BaseTableController {
     private func setupHeader() {
         if isRootLevel {
             let headerView = UIView()
-            headerView.backgroundColor = .black
+            headerView.backgroundColor = DebugSwiftTheme.Colors.canvas
             
             headerView.addSubview(containerSegmentedControl)
             containerSegmentedControl.translatesAutoresizingMaskIntoConstraints = false
@@ -196,7 +196,7 @@ final class ResourcesFilesViewController: BaseTableController {
         if title == nil {
             title = "Files"
         }
-        view.backgroundColor = UIColor.black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
     }
 
     private func refreshLabels() {

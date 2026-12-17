@@ -26,8 +26,8 @@ final class FrameDropTimelineViewController: BaseTableController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupNavigationBar()
-        tableView.backgroundColor = .black
-        view.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.register(
             UITableViewCell.self,
             forCellReuseIdentifier: "FrameDropEventCell"
@@ -94,7 +94,7 @@ final class FrameDropTimelineViewController: BaseTableController {
             withIdentifier: "FrameDropEventCell",
             for: indexPath
         )
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.selectionStyle = .none
 
         let events = adapter.timeline.events

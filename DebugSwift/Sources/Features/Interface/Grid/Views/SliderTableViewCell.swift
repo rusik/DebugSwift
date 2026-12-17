@@ -18,14 +18,14 @@ protocol SliderTableViewCellDelegate: AnyObject {
 final class SliderTableViewCell: UITableViewCell {
     let titleLabel: UILabel = {
         let label = UILabel()
-        label.textColor = UIColor.white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
     let valueLabel: UILabel = {
         let label = UILabel()
-        label.textColor = UIColor.white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
@@ -52,7 +52,7 @@ final class SliderTableViewCell: UITableViewCell {
         contentView.addSubview(titleLabel)
         contentView.addSubview(valueLabel)
         contentView.addSubview(slider)
-        contentView.backgroundColor = UIColor.black
+        contentView.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         NSLayoutConstraint.activate([
             titleLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),

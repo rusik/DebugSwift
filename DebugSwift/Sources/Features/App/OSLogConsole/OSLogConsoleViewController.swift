@@ -15,7 +15,7 @@ final class OSLogConsoleViewController: BaseController {
     private let tableView: UITableView = {
         let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorColor = .darkGray
         tableView.estimatedRowHeight = 100
         tableView.rowHeight = UITableView.automaticDimension
@@ -25,7 +25,7 @@ final class OSLogConsoleViewController: BaseController {
     private let headerView: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         return view
     }()
     
@@ -40,7 +40,7 @@ final class OSLogConsoleViewController: BaseController {
         label.translatesAutoresizingMaskIntoConstraints = false
         label.text = "OSLog Capture"
         label.font = .systemFont(ofSize: 17, weight: .semibold)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         return label
     }()
     
@@ -82,7 +82,7 @@ final class OSLogConsoleViewController: BaseController {
     }
     
     private func setupViews() {
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         view.addSubview(headerView)
         view.addSubview(tableView)
@@ -301,8 +301,8 @@ extension OSLogConsoleViewController: UITableViewDataSource, UITableViewDelegate
             cell.textLabel?.text = "Enable OSLog Capture"
             cell.detailTextLabel?.text = "Toggle the switch above to start capturing os_log / Logger output"
             cell.detailTextLabel?.numberOfLines = 0
-            cell.backgroundColor = .black
-            cell.textLabel?.textColor = .white
+            cell.backgroundColor = DebugSwiftTheme.Colors.canvas
+            cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
             cell.detailTextLabel?.textColor = .gray
             return cell
         }
@@ -358,7 +358,7 @@ private final class OSLogCell: UITableViewCell {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.numberOfLines = 0
         return label
     }()
@@ -379,7 +379,7 @@ private final class OSLogCell: UITableViewCell {
     }
     
     private func setupViews() {
-        backgroundColor = .black
+        backgroundColor = DebugSwiftTheme.Colors.canvas
         selectionStyle = .none
         
         contentView.addSubview(timestampLabel)
@@ -419,7 +419,7 @@ private final class SubsystemPickerViewController: BaseController {
     private let tableView: UITableView = {
         let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         return tableView
     }()
     
@@ -446,7 +446,7 @@ private final class SubsystemPickerViewController: BaseController {
     }
     
     private func setupViews() {
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         view.addSubview(tableView)
         
         NSLayoutConstraint.activate([
@@ -481,8 +481,8 @@ extension SubsystemPickerViewController: UITableViewDataSource, UITableViewDeleg
         let subsystem = viewModel.availableSubsystems[indexPath.row]
         cell.textLabel?.text = subsystem
         cell.textLabel?.font = .monospacedSystemFont(ofSize: 13, weight: .regular)
-        cell.textLabel?.textColor = .white
-        cell.backgroundColor = .black
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         if viewModel.selectedSubsystems.contains(subsystem) {
             cell.accessoryType = .checkmark

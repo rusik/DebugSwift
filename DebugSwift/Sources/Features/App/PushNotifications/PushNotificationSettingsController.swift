@@ -13,7 +13,7 @@ class PushNotificationSettingsController: BaseController {
     private let tableView: UITableView = {
         let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = UIColor.black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorColor = .darkGray
         return tableView
     }()

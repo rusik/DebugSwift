@@ -51,7 +51,7 @@ final class InterfaceSwiftUIRenderController: BaseTableController,
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 60
         tableView.tableFooterView = UIView()
-        tableView.backgroundColor = UIColor.black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorStyle = .singleLine
         
         // Ensure proper content size calculation
@@ -134,9 +134,9 @@ final class InterfaceSwiftUIRenderController: BaseTableController,
             let cell = tableView.dequeueReusableCell(withIdentifier: selectionCellIdentifier, for: indexPath)
             cell.textLabel?.text = "Overlay style"
             cell.detailTextLabel?.text = overlayStyleDisplayName(renderTracker.overlayStyle)
-            cell.textLabel?.textColor = .white
+            cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
             cell.detailTextLabel?.textColor = .lightGray
-            cell.backgroundColor = .black
+            cell.backgroundColor = DebugSwiftTheme.Colors.canvas
             cell.accessoryType = .disclosureIndicator
             return cell
         }
@@ -148,7 +148,7 @@ final class InterfaceSwiftUIRenderController: BaseTableController,
         }
         
         let cell = tableView.dequeueReusableCell(withIdentifier: buttonCellIdentifier, for: indexPath)
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.textLabel?.textColor = .systemBlue
         cell.textLabel?.textAlignment = .center
         

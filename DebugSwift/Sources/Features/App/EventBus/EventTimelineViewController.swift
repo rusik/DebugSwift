@@ -39,7 +39,7 @@ final class EventTimelineViewController: BaseTableController {
         layout.sectionInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
 
         let cv = UICollectionView(frame: .zero, collectionViewLayout: layout)
-        cv.backgroundColor = .black
+        cv.backgroundColor = DebugSwiftTheme.Colors.canvas
         cv.register(FilterCell.self, forCellWithReuseIdentifier: FilterCell.reuseId)
         cv.delegate = self
         cv.dataSource = self
@@ -65,7 +65,7 @@ final class EventTimelineViewController: BaseTableController {
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: .cell)
 
         let headerView = UIView(frame: CGRect(x: 0, y: 0, width: tableView.bounds.width, height: 52))
-        headerView.backgroundColor = .black
+        headerView.backgroundColor = DebugSwiftTheme.Colors.canvas
         headerView.addSubview(filterBar)
 
         NSLayoutConstraint.activate([
@@ -140,7 +140,7 @@ final class EventTimelineViewController: BaseTableController {
         let summaryLabel = UILabel()
         summaryLabel.text = event.summary
         summaryLabel.font = .systemFont(ofSize: 15)
-        summaryLabel.textColor = .white
+        summaryLabel.textColor = DebugSwiftTheme.Colors.primaryText
         summaryLabel.numberOfLines = 0
 
         let stack = UIStackView(arrangedSubviews: [timeLabel, badge, summaryLabel])
@@ -168,7 +168,7 @@ final class EventTimelineViewController: BaseTableController {
         let label = UILabel()
         label.text = domain.rawValue.capitalized
         label.font = .systemFont(ofSize: 11, weight: .semibold)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.textAlignment = .center
         label.backgroundColor = color(for: domain).withAlphaComponent(0.25)
         label.layer.cornerRadius = 4
@@ -277,7 +277,7 @@ private final class FilterCell: UICollectionViewCell {
         titleLabel.text = title
         if isSelected {
             backgroundColor = color.withAlphaComponent(0.3)
-            titleLabel.textColor = .white
+            titleLabel.textColor = DebugSwiftTheme.Colors.primaryText
             layer.borderColor = color.cgColor
         } else {
             backgroundColor = UIColor.white.withAlphaComponent(0.05)

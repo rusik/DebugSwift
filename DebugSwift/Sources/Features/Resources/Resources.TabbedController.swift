@@ -85,7 +85,7 @@ final class ResourcesTabbedController: BaseController {
     private lazy var containerView: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         return view
     }()
     
@@ -125,7 +125,7 @@ final class ResourcesTabbedController: BaseController {
     
     private func setupUI() {
         title = "Persistent Data"
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         // Add buttons to stack
         buttonStackView.addArrangedSubview(addButton)

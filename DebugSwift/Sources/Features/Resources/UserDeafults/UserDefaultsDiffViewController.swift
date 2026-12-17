@@ -109,7 +109,7 @@ extension UserDefaultsDiffViewController {
     private func configure(_ cell: UITableViewCell, with change: DefaultsChange) {
         cell.textLabel?.text = change.key
         cell.textLabel?.font = .systemFont(ofSize: 15, weight: .medium)
-        cell.textLabel?.textColor = .white
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
 
         let oldValue = change.oldValue.map { "\($0)" } ?? "—"
         let newValue = change.newValue.map { "\($0)" } ?? "—"
@@ -118,7 +118,7 @@ extension UserDefaultsDiffViewController {
         cell.detailTextLabel?.font = .systemFont(ofSize: 13)
         cell.detailTextLabel?.numberOfLines = 2
 
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.accessoryType = .disclosureIndicator
         cell.imageView?.image = UIImage(systemName: change.kind.icon)
         cell.imageView?.tintColor = change.kind.color
@@ -217,9 +217,9 @@ final class UserDefaultsDiffDetailViewController: BaseTableController {
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: .cell, for: indexPath)
         let section = Section(rawValue: indexPath.section)
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.textLabel?.numberOfLines = 0
-        cell.textLabel?.textColor = .white
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
         cell.textLabel?.font = .systemFont(ofSize: 15)
 
         switch section {

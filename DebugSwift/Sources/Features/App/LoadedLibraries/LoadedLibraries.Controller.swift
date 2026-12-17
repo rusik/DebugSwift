@@ -17,7 +17,7 @@ final class LoadedLibrariesViewController: BaseController {
     private lazy var tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .grouped)
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorColor = .darkGray
         tableView.delegate = self
         tableView.dataSource = self
@@ -73,7 +73,7 @@ final class LoadedLibrariesViewController: BaseController {
         searchController.searchResultsUpdater = self
         searchController.obscuresBackgroundDuringPresentation = false
         searchController.searchBar.placeholder = "Search libraries or classes"
-        searchController.searchBar.tintColor = .white
+        searchController.searchBar.tintColor = DebugSwiftTheme.Colors.primaryText
         searchController.searchBar.barStyle = .black
         navigationItem.searchController = searchController
         definesPresentationContext = true
@@ -137,7 +137,7 @@ extension LoadedLibrariesViewController: UITableViewDataSource {
         let className = library.classes[indexPath.row]
         
         cell.textLabel?.text = className
-        cell.textLabel?.textColor = .white
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
         cell.backgroundColor = .clear
         cell.accessoryType = .disclosureIndicator
         

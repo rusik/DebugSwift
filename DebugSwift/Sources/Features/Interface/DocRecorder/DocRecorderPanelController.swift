@@ -14,7 +14,7 @@ final class DocRecorderPanelController: BaseController {
     private let tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .plain)
         tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorColor = .darkGray
         return tableView
     }()
@@ -90,7 +90,7 @@ final class DocRecorderPanelController: BaseController {
     }
 
     private func setupUI() {
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         tableView.delegate = self
         tableView.dataSource = self
@@ -140,12 +140,12 @@ extension DocRecorderPanelController: UITableViewDataSource, UITableViewDelegate
         let recording = savedRecordings[indexPath.row]
 
         cell.textLabel?.text = recording.title
-        cell.textLabel?.textColor = .white
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
         cell.detailTextLabel?.text = "\(recording.imageCount) images"
         cell.detailTextLabel?.textColor = .gray
         cell.imageView?.image = UIImage(systemName: "record.circle")
         cell.imageView?.tintColor = .systemRed
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.accessoryType = .disclosureIndicator
 
         return cell

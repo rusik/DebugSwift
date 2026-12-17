@@ -43,8 +43,8 @@ final class BatteryDebugController: BaseTableController {
         super.viewDidLoad()
         tableView.register(MenuSwitchTableViewCell.self, forCellReuseIdentifier: MenuSwitchTableViewCell.identifier)
         tableView.register(SparklineMetricCell.self, forCellReuseIdentifier: SparklineMetricCell.identifier)
-        tableView.backgroundColor = .black
-        view.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         if isMonitoringEnabled {
             monitor.start()
@@ -114,8 +114,8 @@ final class BatteryDebugController: BaseTableController {
 
     private func statusCell(at row: Int) -> UITableViewCell {
         let cell = UITableViewCell(style: .value1, reuseIdentifier: "BatteryStatusCell")
-        cell.backgroundColor = .black
-        cell.textLabel?.textColor = .white
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
         cell.selectionStyle = .none
 
         let latestSnapshot = monitor.snapshots.last

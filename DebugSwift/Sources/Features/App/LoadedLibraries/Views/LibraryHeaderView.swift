@@ -23,7 +23,7 @@ final class LibraryHeaderView: UIView {
     
     private let nameLabel: UILabel = {
         let label = UILabel()
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.font = .systemFont(ofSize: 16, weight: .semibold)
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
@@ -59,7 +59,7 @@ final class LibraryHeaderView: UIView {
     
     private let expandIndicator: UIImageView = {
         let imageView = UIImageView()
-        imageView.tintColor = .white
+        imageView.tintColor = DebugSwiftTheme.Colors.primaryText
         imageView.contentMode = .scaleAspectFit
         imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView

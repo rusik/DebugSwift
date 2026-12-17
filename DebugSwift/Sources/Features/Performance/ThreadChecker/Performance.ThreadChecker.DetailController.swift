@@ -44,7 +44,7 @@ final class ThreadViolationDetailViewController: BaseController {
     
     private func setupUI() {
         title = "Violation Details"
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         // Add share button
         navigationItem.rightBarButtonItem = UIBarButtonItem(
@@ -248,7 +248,7 @@ final class ThreadViolationDetailViewController: BaseController {
         let label = UILabel()
         label.text = title
         label.font = .systemFont(ofSize: 18, weight: .bold)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         return label
     }
     
@@ -289,7 +289,7 @@ final class ThreadViolationDetailViewController: BaseController {
         let valueLabel = UILabel()
         valueLabel.text = value
         valueLabel.font = .systemFont(ofSize: 14, weight: .medium)
-        valueLabel.textColor = .white
+        valueLabel.textColor = DebugSwiftTheme.Colors.primaryText
         valueLabel.numberOfLines = 0
         
         let stack = UIStackView(arrangedSubviews: [titleLabel, valueLabel])
@@ -429,7 +429,7 @@ final class ThreadCheckerSettingsViewController: BaseTableController {
     
     private func setupUI() {
         title = "Thread Checker Settings"
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         navigationItem.leftBarButtonItem = UIBarButtonItem(
             barButtonSystemItem: .cancel,
@@ -502,7 +502,7 @@ final class ThreadCheckerSettingsViewController: BaseTableController {
         case .ignoredClasses:
             let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
             cell.backgroundColor = .clear
-            cell.textLabel?.textColor = .white
+            cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
             
             if indexPath.row < ignoredClasses.count {
                 cell.textLabel?.text = ignoredClasses[indexPath.row]
@@ -592,7 +592,7 @@ class SwitchCell: UITableViewCell {
         backgroundColor = .clear
         selectionStyle = .none
         
-        titleLabel.textColor = .white
+        titleLabel.textColor = DebugSwiftTheme.Colors.primaryText
         titleLabel.font = .systemFont(ofSize: 16)
         
         switchControl.addTarget(self, action: #selector(switchToggled), for: .valueChanged)

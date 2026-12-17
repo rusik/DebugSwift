@@ -15,7 +15,7 @@ final class DocRecorderDetailController: BaseController {
     private let scrollView: UIScrollView = {
         let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.backgroundColor = .black
+        scrollView.backgroundColor = DebugSwiftTheme.Colors.canvas
         return scrollView
     }()
 
@@ -41,7 +41,7 @@ final class DocRecorderDetailController: BaseController {
     }
 
     private func setupUI() {
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         view.addSubview(scrollView)
         scrollView.addSubview(stackView)
@@ -95,7 +95,7 @@ final class DocRecorderDetailController: BaseController {
         let stepLabel = UILabel()
         stepLabel.text = "Step \(index + 1)"
         stepLabel.font = .boldSystemFont(ofSize: 17)
-        stepLabel.textColor = .white
+        stepLabel.textColor = DebugSwiftTheme.Colors.primaryText
 
         let copyButton = UIButton(type: .system)
         copyButton.setTitle("Copy", for: .normal)

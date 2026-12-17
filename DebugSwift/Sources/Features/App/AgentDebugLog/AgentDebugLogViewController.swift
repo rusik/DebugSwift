@@ -38,7 +38,7 @@ final class AgentDebugLogViewController: BaseController {
         label.translatesAutoresizingMaskIntoConstraints = false
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 14, weight: .medium)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         return label
     }()
 
@@ -95,7 +95,7 @@ final class AgentDebugLogViewController: BaseController {
     }
 
     private func setupViews() {
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         view.addSubview(scrollView)
         scrollView.addSubview(stackView)
@@ -146,7 +146,7 @@ final class AgentDebugLogViewController: BaseController {
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.text = "Agent Debug Log"
         titleLabel.font = .systemFont(ofSize: 17, weight: .semibold)
-        titleLabel.textColor = .white
+        titleLabel.textColor = DebugSwiftTheme.Colors.primaryText
 
         let subtitleLabel = UILabel()
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -206,7 +206,7 @@ final class AgentDebugLogViewController: BaseController {
         label.text = text
         label.numberOfLines = 0
         label.font = .systemFont(ofSize: 14, weight: .regular)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         return label
     }
 
@@ -215,7 +215,7 @@ final class AgentDebugLogViewController: BaseController {
         button.translatesAutoresizingMaskIntoConstraints = false
         button.setTitle(title, for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 15, weight: .medium)
-        button.tintColor = .white
+        button.tintColor = DebugSwiftTheme.Colors.primaryText
         button.contentEdgeInsets = UIEdgeInsets(top: 12, left: 0, bottom: 12, right: 0)
         button.layer.cornerRadius = 8
         button.backgroundColor = UIColor.white.withAlphaComponent(0.08)

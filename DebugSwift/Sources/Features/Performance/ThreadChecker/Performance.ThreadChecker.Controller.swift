@@ -13,7 +13,7 @@ final class PerformanceThreadCheckerViewController: BaseTableController {
     
     private lazy var headerView: UIView = {
         let view = UIView()
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         return view
     }()
     
@@ -83,7 +83,7 @@ final class PerformanceThreadCheckerViewController: BaseTableController {
     
     private func setupUI() {
         title = "Thread Checker"
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         setupTableView()
         setupHeaderView()
@@ -99,12 +99,12 @@ final class PerformanceThreadCheckerViewController: BaseTableController {
     
     private func setupHeaderView() {
         let headerContainer = UIView()
-        headerContainer.backgroundColor = .black
+        headerContainer.backgroundColor = DebugSwiftTheme.Colors.canvas
         
         // Enabled label and switch
         let enabledLabel = UILabel()
         enabledLabel.text = "Thread Checker"
-        enabledLabel.textColor = .white
+        enabledLabel.textColor = DebugSwiftTheme.Colors.primaryText
         enabledLabel.font = .systemFont(ofSize: 16, weight: .medium)
         
         let enabledStack = UIStackView(arrangedSubviews: [enabledLabel, enabledSwitch])
@@ -305,7 +305,7 @@ class ThreadViolationCell: UITableViewCell {
     private lazy var methodLabel: UILabel = {
         let label = UILabel()
         label.font = .systemFont(ofSize: 14, weight: .medium)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         return label
     }()
     

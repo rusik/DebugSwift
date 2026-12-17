@@ -27,8 +27,8 @@ final class BacktraceEventsViewController: BaseTableController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupNavigationBar()
-        tableView.backgroundColor = .black
-        view.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "BacktraceEventCell")
     }
 
@@ -84,7 +84,7 @@ final class BacktraceEventsViewController: BaseTableController {
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "BacktraceEventCell", for: indexPath)
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.selectionStyle = .none
 
         let backtraces = manager.backtraces
@@ -172,8 +172,8 @@ final class BacktraceDetailViewController: BaseTableController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = backtrace.label ?? "Backtrace"
-        tableView.backgroundColor = .black
-        view.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         setupNavigationBar()
     }
 
@@ -229,7 +229,7 @@ final class BacktraceDetailViewController: BaseTableController {
         let cell = tableView.dequeueReusableCell(withIdentifier: "FrameCell") ?? UITableViewCell(
             style: .default, reuseIdentifier: "FrameCell"
         )
-        cell.backgroundColor = .black
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
         cell.selectionStyle = .none
         if backtrace.frames.isEmpty {
             cell.textLabel?.text = "<no frames captured>"

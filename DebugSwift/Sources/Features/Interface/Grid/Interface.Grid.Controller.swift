@@ -50,7 +50,7 @@ final class InterfaceGridController: BaseTableController, MenuSwitchTableViewCel
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 80
         tableView.tableFooterView = UIView()
-        tableView.backgroundColor = UIColor.black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
         tableView.separatorStyle = .singleLine
 
         setupGridColors()

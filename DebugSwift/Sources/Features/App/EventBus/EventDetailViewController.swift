@@ -21,7 +21,7 @@ final class EventDetailViewController: BaseController {
     private lazy var textView: UITextView = {
         let view = UITextView()
         view.isEditable = false
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         view.textContainerInset = UIEdgeInsets(top: 12, left: 12, bottom: 12, right: 12)
         view.alwaysBounceVertical = true
         view.translatesAutoresizingMaskIntoConstraints = false
@@ -55,7 +55,7 @@ final class EventDetailViewController: BaseController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = event.title ?? "Event"
-        view.backgroundColor = .black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
         setupLayout()
         setupTags()
         textView.attributedText = JSONHighlighter.attributedString(
@@ -96,7 +96,7 @@ final class EventDetailViewController: BaseController {
         let label = PaddedLabel()
         label.text = text
         label.font = .systemFont(ofSize: 11, weight: .semibold)
-        label.textColor = .white
+        label.textColor = DebugSwiftTheme.Colors.primaryText
         label.backgroundColor = color.withAlphaComponent(0.25)
         label.layer.cornerRadius = 4
         label.layer.masksToBounds = true

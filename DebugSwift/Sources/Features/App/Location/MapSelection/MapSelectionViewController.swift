@@ -62,7 +62,7 @@ final class MapSelectionViewController: BaseController {
 
     private func setupUI() {
         title = "Select Location"
-        view.backgroundColor = UIColor.black
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         guard let mapView else { return }
         mapView.translatesAutoresizingMaskIntoConstraints = false

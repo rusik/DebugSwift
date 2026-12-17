@@ -41,8 +41,8 @@ final class DiskDebugController: BaseTableController {
             OpenFileDescriptorCell.self,
             forCellReuseIdentifier: OpenFileDescriptorCell.identifier
         )
-        tableView.backgroundColor = .black
-        view.backgroundColor = .black
+        tableView.backgroundColor = DebugSwiftTheme.Colors.canvas
+        view.backgroundColor = DebugSwiftTheme.Colors.canvas
 
         analyzer.measure()
 
@@ -136,8 +136,8 @@ final class DiskDebugController: BaseTableController {
 
     private func metricsCell(at row: Int) -> UITableViewCell {
         let cell = UITableViewCell(style: .value1, reuseIdentifier: "MetricCell")
-        cell.backgroundColor = .black
-        cell.textLabel?.textColor = .white
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
         cell.detailTextLabel?.textColor = .systemRed
         cell.selectionStyle = .none
         cell.textLabel?.text = "Writing"
@@ -147,8 +147,8 @@ final class DiskDebugController: BaseTableController {
 
     private func diskUsageCell(at row: Int) -> UITableViewCell {
         let cell = UITableViewCell(style: .value1, reuseIdentifier: "DiskUsageCell")
-        cell.backgroundColor = .black
-        cell.textLabel?.textColor = .white
+        cell.backgroundColor = DebugSwiftTheme.Colors.canvas
+        cell.textLabel?.textColor = DebugSwiftTheme.Colors.primaryText
         cell.detailTextLabel?.textColor = .lightGray
         cell.selectionStyle = .none
 
