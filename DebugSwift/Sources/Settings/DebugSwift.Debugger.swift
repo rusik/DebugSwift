@@ -9,6 +9,8 @@ import UIKit
 
 extension DebugSwift {
     public class Debugger {
+        public init() {}
+
         /// Enable/Disable logs in Xcode console
         public var logEnable: Bool {
             get {
