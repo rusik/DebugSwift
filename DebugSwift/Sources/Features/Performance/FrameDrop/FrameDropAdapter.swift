@@ -35,7 +35,7 @@ final class FrameDropAdapter: @unchecked Sendable {
     private(set) var currentFPS: Double?
 
     private var displayLink: CADisplayLink?
-    private var lastTimestamp: CFTimeInterval = 0
+    private var lastTimestamp: CFTimeInterval?
     private var frameCount = 0
 
     private init() {
@@ -60,7 +60,7 @@ final class FrameDropAdapter: @unchecked Sendable {
     func stop() {
         displayLink?.invalidate()
         displayLink = nil
-        lastTimestamp = 0
+        lastTimestamp = nil
         frameCount = 0
         fpsHistory.removeAll()
         currentFPS = nil
@@ -70,6 +70,11 @@ final class FrameDropAdapter: @unchecked Sendable {
 
     @objc
     private func tick(_ link: CADisplayLink) {
+        guard let lastTimestamp else {
+            lastTimestamp = link.timestamp
+            return
+        }
+
         frameCount += 1
         let interval = link.timestamp - lastTimestamp
         guard interval >= 1.0 else { return }
@@ -80,7 +85,7 @@ final class FrameDropAdapter: @unchecked Sendable {
             fpsHistory.removeFirst(fpsHistory.count - fpsHistoryCapacity)
         }
         timeline.record(fps: fps, context: nil)
-        lastTimestamp = link.timestamp
+        self.lastTimestamp = link.timestamp
         frameCount = 0
     }
 }
